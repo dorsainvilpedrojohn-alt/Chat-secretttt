@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Entre Nous</title>
+
+<style>
+body {
+    background: black;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding: 50px;
+}
+
+input, button {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+#chat {
+    display: none;
+}
+
+.message {
+    margin: 10px;
+    padding: 10px;
+    background: #222;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔒 Un endroit que peu peuvent atteindre</h1>
+
+<div id="login">
+    <input type="password" id="password" placeholder="Mot de passe...">
+    <button onclick="unlock()">Entrer</button>
+</div>
+
+<div id="chat">
+    <h2>💌 Laisse une trace…</h2>
+    
+    <input id="msg" placeholder="Écris quelque chose...">
+    <button onclick="send()">Envoyer</button>
+
+    <div id="messages"></div>
+</div>
+
+<script>
+const correctPassword = "love123";
+
+function unlock() {
+    let pass = document.getElementById("password").value;
+    if(pass === correctPassword) {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("chat").style.display = "block";
+        loadMessages();
+    } else {
+        alert("Accès refusé...");
+    }
+}
+
+function send() {
+    let msg = document.getElementById("msg").value;
+    let messages = JSON.parse(localStorage.getItem("msgs")) || [];
+    messages.push(msg);
+    localStorage.setItem("msgs", JSON.stringify(messages));
+    document.getElementById("msg").value = "";
+    loadMessages();
+}
+
+function loadMessages() {
+    let messages = JSON.parse(localStorage.getItem("msgs")) || [];
+    let container = document.getElementById("messages");
+    container.innerHTML = "";
+    messages.forEach(m => {
+        let div = document.createElement("div");
+        div.className = "message";
+        div.textContent = m;
+        container.appendChild(div);
+    });
+}
+</script>
+
+</body>
+</html>
